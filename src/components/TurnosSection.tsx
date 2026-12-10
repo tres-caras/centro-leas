@@ -43,7 +43,7 @@ const TurnosSection: React.FC = () => {
           </span>
           <h2 className="text-sage-900 mb-4">Consultá con cada profesional</h2>
           <p className="text-sage-600 text-lg max-w-2xl mx-auto">
-            Elegí con quién querés atenderte y escribile directo por WhatsApp para coordinar tu turno.
+            Contactate con nuestro equipo de profesionales para turnos y consultas.
           </p>
         </div>
 
