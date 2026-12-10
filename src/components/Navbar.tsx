@@ -59,7 +59,7 @@ const Navbar: React.FC = () => {
               {link.label}
             </a>
           ))}
-          <a href="#contacto" className="btn-primary text-sm !py-2.5 !px-5">
+          <a href="#turnos" className="btn-primary text-sm !py-2.5 !px-5">
             Agendar turno
           </a>
         </div>
@@ -92,7 +92,7 @@ const Navbar: React.FC = () => {
             </a>
           ))}
           <a
-            href="#contacto"
+            href="#turnos"
             className="btn-primary text-sm !py-2.5 w-full justify-center mt-2"
             onClick={() => setMenuOpen(false)}
           >
