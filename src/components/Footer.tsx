@@ -52,8 +52,20 @@ const Footer: React.FC = () => {
           </address>
         </div>
 
-        <div className="mt-10 pt-6 border-t border-white/10 text-center text-sage-500 text-xs">
+        <div className="mt-10 pt-6 border-t border-white/10 text-center text-sage-500 text-xs space-y-2">
           <p>&copy; {new Date().getFullYear()} Centro Leas. Todos los derechos reservados.</p>
+          {/* Link común (no el iframe) a Llenalo, que gestiona los turnos.
+              `?ref=centroleas` le dice a Llenalo de dónde llegó quien se registra. */}
+          <p>
+            <a
+              href="https://llenalo.ar/?ref=centroleas"
+              target="_blank"
+              rel="noopener"
+              className="text-sage-400 hover:text-white underline underline-offset-4 transition-colors"
+            >
+              Turnos con Llenalo
+            </a>
+          </p>
         </div>
       </div>
     </footer>
