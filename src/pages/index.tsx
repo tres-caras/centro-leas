@@ -4,6 +4,7 @@ import MainHeader from '@/components/MainHeader';
 import QuienesSection from '@/components/QuienesSection';
 import EquipoSection from '@/components/EquipoSection';
 import Team from '@/components/Team';
+import TurnosSection from '@/components/TurnosSection';
 import ContactSection from '@/components/ContactSection';
 import Footer from '@/components/Footer';
 
@@ -45,6 +46,7 @@ const Home: React.FC = () => {
         <QuienesSection />
         <EquipoSection />
         <Team members={teamMembers} />
+        <TurnosSection />
         <ContactSection />
       </main>
       <Footer />

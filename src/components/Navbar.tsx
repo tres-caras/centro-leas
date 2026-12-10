@@ -18,6 +18,7 @@ const Navbar: React.FC = () => {
     { href: '#inicio', label: 'Inicio' },
     { href: '#quienes', label: 'Nosotros' },
     { href: '#equipo', label: 'Equipo' },
+    { href: '#turnos', label: 'Turnos' },
     { href: '#contacto', label: 'Contacto' },
   ];
 
