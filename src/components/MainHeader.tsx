@@ -61,7 +61,7 @@ const MainHeader: React.FC = () => {
           className="flex flex-col sm:flex-row gap-4 justify-center"
           style={{ animation: 'fadeInUp 0.8s ease-out 0.7s both' }}
         >
-          <a href="#contacto" className="btn-primary">
+          <a href="#turnos" className="btn-primary">
             Agendar una consulta
           </a>
           <a href="#quienes" className="btn-secondary">
