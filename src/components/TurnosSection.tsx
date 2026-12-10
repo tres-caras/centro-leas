@@ -1,11 +1,37 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
-// La página de Centro Leas en Llenalo: cada profesional con su botón de
-// WhatsApp. Los links de WhatsApp abren en otra pestaña, así que funcionan
-// igual desde adentro del iframe.
-const LLENALO_URL = 'https://llenalo.ar/r/centroleas?src=iframe';
+// La página de Centro Leas en Llenalo, embebida: con `embed=1` muestra sólo
+// las tarjetas de las profesionales (sin su encabezado ni el aviso de cookies)
+// y avisa su alto para que el iframe no tenga scroll adentro. Los links de
+// WhatsApp abren en otra pestaña, así que funcionan igual desde el iframe.
+const LLENALO_ORIGIN = 'https://llenalo.ar';
+const LLENALO_URL = `${LLENALO_ORIGIN}/r/centroleas?embed=1&src=iframe`;
+const LLENALO_PAGINA = `${LLENALO_ORIGIN}/r/centroleas`;
+
+type MensajeDeAlto = { type: 'llenalo:embed-height'; height: number };
+
+function esMensajeDeAlto(data: unknown): data is MensajeDeAlto {
+  if (!data || typeof data !== 'object') return false;
+  const d = data as Record<string, unknown>;
+  return d.type === 'llenalo:embed-height' && typeof d.height === 'number' && d.height > 0;
+}
 
 const TurnosSection: React.FC = () => {
+  const iframeRef = useRef<HTMLIFrameElement>(null);
+
+  // El alto lo manda Llenalo cada vez que cambia (cargan las fotos, se abre
+  // un «Ver más»). Hasta que llega, el iframe usa el alto fijo de las clases.
+  useEffect(() => {
+    const alRecibir = (e: MessageEvent) => {
+      const iframe = iframeRef.current;
+      if (e.origin !== LLENALO_ORIGIN || !iframe || e.source !== iframe.contentWindow) return;
+      if (!esMensajeDeAlto(e.data)) return;
+      iframe.style.height = `${Math.min(Math.ceil(e.data.height), 8000)}px`;
+    };
+    window.addEventListener('message', alRecibir);
+    return () => window.removeEventListener('message', alRecibir);
+  }, []);
+
   return (
     <section id="turnos" className="section-padding relative overflow-hidden">
       <div className="absolute inset-0 bg-gradient-to-b from-cream-50 to-cream-100" />
@@ -23,6 +49,7 @@ const TurnosSection: React.FC = () => {
 
         <div className="rounded-3xl overflow-hidden bg-white shadow-xl ring-1 ring-sage-200/60">
           <iframe
+            ref={iframeRef}
             src={LLENALO_URL}
             title="Consultas y turnos con las profesionales de Centro Leas"
             loading="lazy"
@@ -33,7 +60,7 @@ const TurnosSection: React.FC = () => {
         <p className="text-center text-sage-500 text-sm mt-6">
           ¿No se ve bien?{' '}
           <a
-            href={LLENALO_URL}
+            href={LLENALO_PAGINA}
             target="_blank"
             rel="noopener noreferrer"
             className="text-teal-600 hover:text-teal-700 underline underline-offset-4"
