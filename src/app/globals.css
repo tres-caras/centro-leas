@@ -209,6 +209,8 @@
     cursor: pointer;
     display: inline-flex;
     align-items: center;
+    /* Centrado también cuando el botón se estira a todo el ancho (la portada en el celular). */
+    justify-content: center;
     gap: 0.5rem;
   }
 
